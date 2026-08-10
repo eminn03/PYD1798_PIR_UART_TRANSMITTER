@@ -11,7 +11,7 @@ static const uint16_t delay = 15;
 static uint8_t rawData[BUFFER_SIZE];
 
 
-void dispatcher(){
+void dispatchPirData(){
 
     static uint32_t timer = 0;
 
@@ -21,7 +21,9 @@ void dispatcher(){
     timer = HAL_GetTick();
 
 
-    dataProcProcessData(rawData, pirGetData().pirValue);
+    uint16_t pirValue = pirGetData().pirValue;
+
+    dataProcProcessData(rawData, pirValue);
 
     uartTxTransmitText(rawData, BUFFER_SIZE);
 }

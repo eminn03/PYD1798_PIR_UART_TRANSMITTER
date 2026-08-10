@@ -14,6 +14,8 @@ PirData_t pirGetData(){
     uint16_t data[2] = {0, 0};
     uint16_t tempData = 0;
     bool result = false;
+
+
     GPIO_PinSetAsOutput(GPIOB, GPIO_PIN_0);
 
     GPIO_PinSetOutputValue(GPIOB, GPIO_PIN_0, HIGH);
@@ -45,7 +47,8 @@ PirData_t pirGetData(){
 
         if(result)
             tempData |= 0x01;
-    }
+        }
+        
         data[j] = tempData;
         tempData = 0;
     }
@@ -57,7 +60,7 @@ PirData_t pirGetData(){
 
 	GPIO_PinSetAsInput(GPIOB, GPIO_PIN_0);	// release the pin
     
-    delayUs(2000);
+    //delayUs(2000);
 
     return (PirData_t){((uint16_t)(data[0])), ((uint16_t)data[1])};
 }

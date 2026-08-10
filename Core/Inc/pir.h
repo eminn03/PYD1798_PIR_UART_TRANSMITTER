@@ -2,7 +2,6 @@
 #define PIR_H
 
 #include <stdint.h>
-#include "stm32c0xx.h"
 
 
 typedef struct{

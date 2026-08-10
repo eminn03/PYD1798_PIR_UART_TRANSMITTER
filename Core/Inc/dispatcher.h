@@ -2,7 +2,7 @@
 #define DISPATCHER_H
 
 
-void dispatcher();
+void dispatchPirData();
 
 
 #endif
