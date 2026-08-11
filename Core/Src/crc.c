@@ -1,9 +1,13 @@
 #include "../Inc/crc.h"
+#include <stddef.h>
 
 
-uint16_t CCITT_16(uint8_t* rx_buff, uint8_t len){
+uint16_t CCITT_16(const uint8_t* rx_buff, uint8_t len){
 
-	uint16_t crc = 0x0000;
+    if(rx_buff == NULL)
+        return 0;
+
+    uint16_t crc = 0x0000;
 
 	for(int i = 0; i < len; i++){
 		crc ^= ((uint16_t)rx_buff[i] << 8);

@@ -8,7 +8,7 @@ typedef struct __UART_HandleTypeDef UART_HandleTypeDef;
 
 
 void uartTxInit(UART_HandleTypeDef* huart);
-void uartTxTransmitText(uint8_t* text, uint16_t len);
+void uartTxTransmitText(const uint8_t* text, uint16_t len);
 
 
 #endif

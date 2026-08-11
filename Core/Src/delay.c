@@ -1,10 +1,14 @@
 #include "../Inc/delay.h"
+#include <stddef.h>
 
 
 static TIM_HandleTypeDef* p_htim;
 
 
 void delayInit(TIM_HandleTypeDef* htim){
+
+    if(htim == NULL)
+        return;
 
     p_htim = htim;
     HAL_TIM_Base_Start(p_htim);

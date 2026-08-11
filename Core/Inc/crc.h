@@ -5,7 +5,7 @@
 #include <stdbool.h>
 
 
-uint16_t CCITT_16(uint8_t* rx_buff, uint8_t len);
+uint16_t CCITT_16(const uint8_t* rx_buff, uint8_t len);
 
 
 #endif

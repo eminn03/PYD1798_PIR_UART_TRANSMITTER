@@ -1,9 +1,13 @@
 #include "../Inc/dataProc.h"
 #include "../Inc/dataDefinitions.h"
 #include "../Inc/crc.h"
+#include <stddef.h>
 
 
 void dataProcProcessData(uint8_t *rawData, uint16_t pirData){
+
+    if(rawData == NULL)
+        return;
 
     rawData[DATA_IDX_STRT] = DATA_STRT;
     rawData[DATA_IDX_LEN] = DATA_LEN;
