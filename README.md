@@ -135,7 +135,6 @@ Use `-DCMAKE_BUILD_TYPE=Release` for an `-Os` build. Alongside `PYD1798_PIR_UART
 
 - `pirGetData()` already clocks out both `pirValue` and `tempValue`, though `dispatcher.c` only packs `.pirValue` into the UART frame right now.
 - `uartTx.h` forward-declares `UART_HandleTypeDef` instead of including `stm32c0xx_hal.h`, keeping callers decoupled from HAL headers. `uartTxTransmitText()` copies the frame into a local static `txBuff` before calling `HAL_UART_Transmit_IT()`, and does not check the return status or `len <= BUFFER_SIZE`.
-- `DMA1_Channel1` is wired to `USART1_TX` in CubeMX/MSP, and `GPIO_InterruptEnable()` / `GPIO_InterruptDisable()` exist in `GPIO.c`, but neither is used in the active code path.
 - `delayUs()` resets `TIM3->CNT` to `0` on every call, so `TIM3` shouldn't be shared with other peripherals.
 - `pirGetData()` doesn't mask interrupts around its `1 µs` / `7 µs` delays; at 15 ms spacing the 0.7 ms UART TX finishes long before the next read, so only `SysTick` can occasionally overlap.
 - All pointer-taking public functions check for `NULL` and mark read-only inputs `const`.
