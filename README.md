@@ -2,8 +2,6 @@
 
 Bare-metal C firmware for the **STM32C071RBTx** (48 MHz HSI) that pulls 14-bit motion data from an **Excelitas PYD1798** digital PIR sensor over its single-wire **DIRECT LINK** interface, wraps the reading into an 8-byte binary frame with a CRC-16 checksum, and transmits it over UART every 15 ms.
 
-Most of the repository is STM32CubeMX boilerplate. The actual firmware lives in seven small modules under `Core/Src/` and `Core/Inc/`.
-
 ## Architecture & Flow
 
 On boot, `main.c` initializes the 48 MHz clock tree (`HSIDiv = 1`, `SYSCLK_DIV1`, `APB1_DIV1`) and the CubeMX peripherals (`GPIO`, `DMA`, `TIM3`, `USART1`), hands the handles to `delayInit()`, `pirInit()`, and `uartTxInit()`, and loops on `dispatchPirData()`.
